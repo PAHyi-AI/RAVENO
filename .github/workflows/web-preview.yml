@@ -1,0 +1,50 @@
+# Build bản web của app để xem thử trên trình duyệt.
+# Chỉ nằm trên nhánh preview/web của fork, không gửi PR.
+# Kết quả build được đẩy sang nhánh web-build.
+name: Web preview
+
+on:
+  push:
+    branches: [preview/web]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Flutter web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Versions
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # --no-web-resources-cdn: đóng gói CanvasKit vào bản build thay vì tải
+      # từ gstatic.com, để trang chạy được ở nơi chặn CDN ngoài.
+      - name: Build web
+        run: flutter build web --release --no-web-resources-cdn
+
+      - name: Push build to web-build branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd build/web
+          git init -q -b web-build
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Web build of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" web-build
