@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds reach the backend too, not only debug and profile. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="raveno"
         android:name="${applicationName}"
