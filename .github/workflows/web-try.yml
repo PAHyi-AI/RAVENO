@@ -1,0 +1,39 @@
+# Chỉ dùng trên nhánh check/* của fork. Không gửi PR kèm file này.
+# Đẩy sang nhánh web-build: main.dart.js (dữ liệu có sẵn trong app) và
+# main.dart.api.js (gọi backend; địa chỉ giả được thay lúc chạy thử).
+name: Web build to try
+
+on:
+  push:
+    branches: ['check/**']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release --no-web-resources-cdn --dart-define=API_BASE_URL=https://raveno-api.invalid/v1
+      - run: cp build/web/main.dart.js "$RUNNER_TEMP/main.dart.api.js"
+      - run: flutter build web --release --no-web-resources-cdn
+      - name: Push to web-build
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cp "$RUNNER_TEMP/main.dart.api.js" build/web/
+          cd build/web
+          echo "$GITHUB_SHA" > built-from.txt
+          git init -q -b web-build
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Web build of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" web-build
