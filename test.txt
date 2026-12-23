@@ -1,0 +1,65 @@
+Resolving dependencies...
+Downloading packages...
+  cupertino_ui 1.1.7 (1.1.8 available)
+  html 0.15.7 (0.15.8 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.14.0 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+  video_player_avfoundation 2.12.5 (2.12.6 available)
+Got dependencies!
+11 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/RAVENO/RAVENO/test/api_sync_test.dart
+00:00 +0: /home/runner/work/RAVENO/RAVENO/test/api_sync_test.dart: reading the API into rooms a wing and its works keep every field the rooms draw
+00:00 +1: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +2: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +3: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +4: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +5: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +6: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +7: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +8: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +9: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +10: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +11: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:00 +12: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: cold start without a session shows login after the splash
+00:01 +13: /home/runner/work/RAVENO/RAVENO/test/api_sync_test.dart: saved works the detail page saves the automobile
+00:01 +14: /home/runner/work/RAVENO/RAVENO/test/api_sync_test.dart: saved works the detail page saves the automobile
+00:01 +15: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: skip persists onboarding flag and enters the shell
+00:02 +16: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: skip persists onboarding flag and enters the shell
+00:02 +17: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: skip persists onboarding flag and enters the shell
+00:04 +18: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: skip persists onboarding flag and enters the shell
+00:04 +19: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: skip persists onboarding flag and enters the shell
+00:05 +20: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: a tab change pulls the vestibule up from the strip
+00:05 +21: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: sign out then sign in again uses a live context
+00:05 +22: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: sign out then sign in again uses a live context
+00:05 +23: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the detail page offers the automobile privately, without a price
+00:05 +24: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: debug replay restarts the onboarding chapters
+00:06 +25: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: each door leads to a room with a different hanging
+00:06 +26: /home/runner/work/RAVENO/RAVENO/test/entry_flow_test.dart: background follows the finger during a slide drag
+00:06 +27: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the index finds a work and opens it
+00:07 +28: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the vestibule hangs the open collection and hides the private landing
+00:07 +29: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the vestibule hangs the open collection and hides the private landing
+00:07 +30: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the vestibule hangs the open collection and hides the private landing
+00:07 +31: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the vestibule hangs the open collection and hides the private landing
+00:07 +32: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: a photographed door softens its image behind a centred mark
+00:08 +33: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the landing switches to a two-column grid of square marks
+00:08 +34: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: one search bar opens the index when tapped
+00:08 +35: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the index mirrors the vestibule order with one private label
+00:08 +36: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: the index keeps the private landing out of a public search
+00:09 +37: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: a crest-only marque waits without borrowing a photograph
+00:09 +38: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: an invited account opens the private boutique
+00:09 +39: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: crests keep their own palette instead of turning ivory
+00:09 +40: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: every marque records its home country
+00:09 +41: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: splash wordmark stays inside a narrow viewport
+00:09 +42: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: home closes on an editorial desk, not a pitch
+00:09 +43: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: home frames fit the visible viewport below the navigation
+00:09 +44: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: reservation distinguishes a hold from a purchase deposit
+00:09 +45: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: appointment choice leads to the selected hold payment step
+00:10 +46: /home/runner/work/RAVENO/RAVENO/test/widget_test.dart: purchase deposit option keeps its separate terms
+00:10 +47: All tests passed!
