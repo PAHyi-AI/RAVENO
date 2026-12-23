@@ -1,0 +1,47 @@
+# Chỉ dùng trên nhánh check/* của fork để đọc kết quả kiểm tra.
+# Không gửi PR kèm file này.
+name: Check and report
+
+on:
+  push:
+    branches: ['check/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Run the same checks as CI and keep the output
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/out"
+          OUT="$RUNNER_TEMP/out"
+          flutter --version > "$OUT/version.txt" 2>&1
+          flutter pub get > "$OUT/pub-get.txt" 2>&1; echo "pub get: $?" >> "$OUT/status.txt"
+          flutter analyze > "$OUT/analyze.txt" 2>&1; echo "analyze: $?" >> "$OUT/status.txt"
+          flutter test --timeout 60s --reporter expanded > "$OUT/test.txt" 2>&1; echo "test: $?" >> "$OUT/status.txt"
+          cp pubspec.lock "$OUT/pubspec.lock"
+          echo "sha: $GITHUB_SHA" >> "$OUT/status.txt"
+
+      - name: Publish the output to the ci-results branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b ci-results
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Check results for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" ci-results
